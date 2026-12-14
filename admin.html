@@ -17,8 +17,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Укажите URL и anon/public key своего Supabase-проекта. Никогда не вставляйте service_role key. */
-const SUPABASE_URL='YOUR_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL='https://zslrqlzizcgvxaxvfuyn.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_0n03mVS9-wkENy4O27-CaA_eLkp5_W1';
 const clientReady=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('YOUR_')&&SUPABASE_ANON_KEY.length>20&&!SUPABASE_ANON_KEY.includes('YOUR_');
 const $=id=>document.getElementById(id);let db=null,currentImage=null;
 function message(id,text,type=''){const el=$(id);el.textContent=text;el.className='status '+type}
