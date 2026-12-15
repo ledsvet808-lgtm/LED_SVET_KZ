@@ -27,7 +27,7 @@ jobs:
           python3 - <<'PY'
           import pathlib, re, sys
           html = pathlib.Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", html, re.S | re.I)
+          scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", html, re.S | re.I)
           if not scripts:
               sys.exit("ERROR: no inline JavaScript found in index.html")
           if "const groups=" not in html or "function render()" not in html:
