@@ -1,0 +1,42 @@
+name: Validate LED_SVET catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/validate-catalog.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - ".github/workflows/validate-catalog.yml"
+
+jobs:
+  validate-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate catalog structure and JavaScript syntax
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", html, re.S | re.I)
+          if not scripts:
+              sys.exit("ERROR: no inline JavaScript found in index.html")
+          if "const groups=" not in html or "function render()" not in html:
+              sys.exit("ERROR: catalog data or render function is missing")
+          for i, script in enumerate(scripts):
+              pathlib.Path(f"/tmp/catalog-{i}.js").write_text(script, encoding="utf-8")
+          print(f"Found {len(scripts)} inline JavaScript block(s).")
+          PY
+          for file in /tmp/catalog-*.js; do
+            node --check "$file"
+          done
+          echo "Catalog JavaScript syntax is valid."
